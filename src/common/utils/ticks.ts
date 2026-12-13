@@ -30,7 +30,7 @@ const DURATION_TICK_STEPS = [
 export function reduceTicks<T>(ticks: T[], maxTicks: number) {
   if (ticks.length > maxTicks) {
     const reduced: T[] = [];
-    const modulus = Math.floor(ticks.length / maxTicks);
+    const modulus = Math.ceil(ticks.length / maxTicks);
 
     for (let i = 0; i < ticks.length; i++) {
       if (i % modulus === 0) {

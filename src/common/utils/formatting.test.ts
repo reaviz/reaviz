@@ -67,5 +67,9 @@ describe('getAriaLabel', () => {
     expect(result).toEqual('Visited: 100, Clicked: 50, Purchased: 5');
   });
 
-  
+  it('should preserve 0 for key and data values', () => {
+    expect(getAriaLabel({ key: 'Pending', data: 0 })).toEqual('Pending: 0');
+    expect(getAriaLabel({ key: 0, data: 5 })).toEqual('0: 5');
+    expect(getAriaLabel({ x: 'Zero', y: 0 })).toEqual('Zero: 0');
+  });
 });

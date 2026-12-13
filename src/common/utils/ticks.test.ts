@@ -1,4 +1,17 @@
-import { getDurationTicks } from './ticks';
+import { getDurationTicks, reduceTicks } from './ticks';
+
+describe('reduceTicks', () => {
+  it('should return at most maxTicks ticks', () => {
+    const ticks = Array.from({ length: 15 }, (_, i) => i);
+    const result = reduceTicks(ticks, 8);
+    expect(result.length).toBeLessThanOrEqual(8);
+    expect(result).toEqual([0, 2, 4, 6, 8, 10, 12, 14]);
+  });
+
+  it('should return all ticks when length is at most maxTicks', () => {
+    expect(reduceTicks([1, 2, 3], 5)).toEqual([1, 2, 3]);
+  });
+});
 
 describe('getDurationTicks', () => {
   it('should return second ticks', () => {
