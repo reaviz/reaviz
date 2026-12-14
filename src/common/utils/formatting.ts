@@ -55,9 +55,9 @@ export function getAriaLabel(datapoint) {
   if (isArray) {
     return datapoint?.map((row) => getAriaLabel(row)).join(', ');
   } else {
-    const key = datapoint?.key || datapoint?.x;
+    const key = datapoint?.key ?? datapoint?.x;
     // 'data' or 'y' will not be an array as the label is unique for each element
-    const value = datapoint?.data || datapoint?.y;
+    const value = datapoint?.data ?? datapoint?.y;
     return `${key}: ${formatValue(value)}`;
   }
 }
