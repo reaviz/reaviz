@@ -112,7 +112,7 @@ export const FitLongLabels = () => (
 
 export const Filtering = () => <DemoStory />;
 
-export const Multilevels = () => (
+export const Multilevels = ({ minWidth = 1 } = {}) => (
   <Sankey
     id="multilevels"
     colorScheme={colorScheme}
@@ -122,10 +122,12 @@ export const Multilevels = () => (
       <SankeyNode key={`node-${i}`} {...node} />
     ))}
     links={sankeyLinks.map((link, i) => (
-      <SankeyLink key={`link-${i}`} {...link} />
+      <SankeyLink key={`link-${i}`} {...link} minWidth={minWidth} />
     ))}
   />
 );
+
+Multilevels.args = { minWidth: 1 };
 
 export const Autosize = () => (
   <div style={{ width: '80vw', height: '65vh', border: 'solid 1px red' }}>
