@@ -93,6 +93,15 @@ export interface SankeyLinkProps extends SankeyLinkExtra {
   width: number;
 
   /**
+   * Minimum stroke width in pixels, e.g. `minWidth={6}` for thin links.
+   * Larger strokes can overlap nearby links without changing the layout.
+   * Negative or non-finite values fall back to 1.
+   *
+   * @default 1
+   */
+  minWidth?: number;
+
+  /**
    * Event for when the link is clicked.
    */
   onClick?: (event: React.MouseEvent<SVGPathElement>) => void;
@@ -125,6 +134,7 @@ export const SankeyLink: FC<Partial<SankeyLinkProps>> = ({
   opacity = (active, disabled) => (active ? 0.5 : disabled ? 0.1 : 0.35),
   style,
   width = 0,
+  minWidth = 1,
   color,
   y0,
   y1,
@@ -155,9 +165,10 @@ export const SankeyLink: FC<Partial<SankeyLinkProps>> = ({
   const enterProps = useMemo(() => {
     const path = sankeyLinkHorizontal();
     const d = path(getLink()) as string;
-    const strokeWidth = Math.max(1, width);
+    const minimum = Number.isFinite(minWidth) && minWidth >= 0 ? minWidth : 1;
+    const strokeWidth = Math.max(minimum, width);
     return { d, strokeWidth };
-  }, [getLink, width]);
+  }, [getLink, width, minWidth]);
 
   const exitProps = useMemo(() => {
     const path = sankeyLinkHorizontal();
