@@ -114,3 +114,13 @@ export const ClickableLabels = () => (
     }
   />
 );
+
+export const AxisTitles = () => (
+  <BarChart
+    width={450}
+    height={350}
+    data={categoryData}
+    xAxis={<LinearXAxis type="category" title="Category" />}
+    yAxis={<LinearYAxis type="value" title="Value" />}
+  />
+);
