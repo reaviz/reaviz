@@ -63,6 +63,11 @@ export interface LinearAxisProps {
   position?: 'start' | 'end' | 'center';
 
   /**
+   * Optional title displayed beyond the axis ticks and labels.
+   */
+  title?: string;
+
+  /**
    * The tick series component for the axis.
    */
   tickSeries?: ReactElement<
@@ -110,6 +115,7 @@ const MIN_DIMENSION_CHANGE = 6;
 export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
   const {
     position,
+    title,
     tickSeries,
     axisLine,
     height,
@@ -129,6 +135,8 @@ export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
   );
 
   const containerRef = useRef<SVGGElement>(null);
+  const axisContentRef = useRef<SVGGElement>(null);
+  const [titleOffset, setTitleOffset] = useState(0);
   const [dimensions, setDimensions] = useState<LinearAxisState>({
     height: height,
     width: width
@@ -146,6 +154,17 @@ export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
       const dims = containerRef.current!.getBoundingClientRect();
       width = Math.floor(dims.width);
       height = Math.floor(dims.height);
+
+      if (title && containerRef.current?.getBBox) {
+        const bounds = containerRef.current.getBBox();
+        // Include the origin even when the title is the only visible axis content.
+        width = Math.ceil(
+          Math.max(0, bounds.x + bounds.width) - Math.min(0, bounds.x) + 2
+        );
+        height = Math.ceil(
+          Math.max(0, bounds.y + bounds.height) - Math.min(0, bounds.y) + 2
+        );
+      }
     }
 
     if (orientation === 'vertical') {
@@ -163,11 +182,18 @@ export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
         onDimensionsChange({ height });
       }
     }
-  }, [containerRef, dimensions, onDimensionsChange, orientation, position]);
+  }, [
+    containerRef,
+    dimensions,
+    onDimensionsChange,
+    orientation,
+    position,
+    title
+  ]);
 
   useEffect(() => {
     updateDimensions();
-  }, [updateDimensions, height, width, scale]);
+  }, [updateDimensions, height, width, scale, title, titleOffset]);
 
   function getPosition() {
     let translateY = 0;
@@ -187,13 +213,26 @@ export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
   }
 
   const { translateX, translateY } = getPosition();
+  const vertical = orientation === 'vertical';
+  const titleAtStart = vertical ? position !== 'end' : position === 'start';
+  const titleSign = titleAtStart ? -1 : 1;
 
-  return (
-    <g
-      transform={`translate(${translateX}, ${translateY})`}
-      ref={containerRef}
-      visibility={visibility}
-    >
+  useEffect(() => {
+    if (!title || !axisContentRef.current?.getBBox) {
+      return;
+    }
+
+    const bounds = axisContentRef.current.getBBox();
+    const start = vertical ? bounds.x : bounds.y;
+    const end = start + (vertical ? bounds.width : bounds.height);
+    const edge = titleSign < 0 ? Math.min(0, start) : Math.max(0, end);
+
+    // Reserve space between the outermost tick label and the title baseline.
+    setTitleOffset(Math.ceil(Math.abs(edge)) + 16);
+  }, [title, titleSign, vertical, axisLine, tickSeries, height, width, scale]);
+
+  const axisContent = (
+    <>
       {axisLine && (
         <CloneElement<LinearAxisLineProps>
           element={axisLine}
@@ -212,6 +251,36 @@ export const LinearAxis: FC<Partial<LinearAxisProps>> = (props) => {
           orientation={orientation}
           axis={props}
         />
+      )}
+    </>
+  );
+
+  return (
+    <g
+      transform={`translate(${translateX}, ${translateY})`}
+      ref={containerRef}
+      visibility={visibility}
+    >
+      {title ? (
+        <>
+          <g ref={axisContentRef}>{axisContent}</g>
+          <text
+            className="reaviz-axis-title"
+            transform={
+              vertical
+                ? `translate(${titleSign * titleOffset}, ${height / 2}) rotate(-90)`
+                : `translate(${width / 2}, ${titleSign * titleOffset})`
+            }
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={12}
+            fill="currentColor"
+          >
+            {title}
+          </text>
+        </>
+      ) : (
+        axisContent
       )}
     </g>
   );
