@@ -42,6 +42,8 @@ export const Map: FC<MapProps> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   markers,
   data,
@@ -140,6 +142,8 @@ export const Map: FC<MapProps> = ({
       xAxisVisible={false}
       yAxisVisible={false}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {(props) => renderChart(props)}
     </ChartContainer>

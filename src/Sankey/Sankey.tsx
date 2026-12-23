@@ -116,6 +116,8 @@ export const Sankey: FC<SankeyProps> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   animated = true,
   links,
   justification = 'justify',
@@ -349,6 +351,8 @@ export const Sankey: FC<SankeyProps> = ({
       height={height}
       margins={margins}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

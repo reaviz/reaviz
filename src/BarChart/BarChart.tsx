@@ -99,6 +99,8 @@ export const BarChart: FC<Partial<BarChartProps>> = (props) => {
     height,
     margins,
     className,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     data,
     xAxis,
     yAxis,
@@ -444,6 +446,8 @@ export const BarChart: FC<Partial<BarChartProps>> = (props) => {
       xAxisVisible={isAxisVisible(xAxisProps)}
       yAxisVisible={isAxisVisible(yAxisProps)}
       className={classNames(css.barChart, className, css[seriesProps.type])}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

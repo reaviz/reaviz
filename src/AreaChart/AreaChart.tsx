@@ -110,6 +110,8 @@ export const AreaChart: FC<Partial<AreaChartProps>> = (props) => {
     height,
     margins,
     className,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     containerClassName,
     series,
     gridlines,
@@ -338,6 +340,8 @@ export const AreaChart: FC<Partial<AreaChartProps>> = (props) => {
         className,
         series.type as unknown as string
       )}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

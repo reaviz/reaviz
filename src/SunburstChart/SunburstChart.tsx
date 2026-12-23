@@ -33,6 +33,8 @@ export const SunburstChart: FC<Partial<SunburstChartProps>> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   margins = 0
 }) => {
   const newId = useId(id);
@@ -90,6 +92,8 @@ export const SunburstChart: FC<Partial<SunburstChartProps>> = ({
       yAxisVisible={false}
       center={true}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

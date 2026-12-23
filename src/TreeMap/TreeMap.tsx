@@ -57,6 +57,8 @@ export const TreeMap: FC<Partial<TreeMapProps>> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   margins = 0,
   series = <TreeMapSeries />
 }) => {
@@ -118,6 +120,8 @@ export const TreeMap: FC<Partial<TreeMapProps>> = ({
       xAxisVisible={false}
       yAxisVisible={false}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

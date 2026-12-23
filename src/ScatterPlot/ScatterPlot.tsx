@@ -97,6 +97,8 @@ export const ScatterPlot: FC<Partial<ScatterPlotProps>> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   series = <ScatterSeries />,
   xAxis = <LinearXAxis type="time" />,
   yAxis = <LinearYAxis type="value" />,
@@ -287,6 +289,8 @@ export const ScatterPlot: FC<Partial<ScatterPlotProps>> = ({
       xAxisVisible={isAxisVisible(xAxisProps)}
       yAxisVisible={isAxisVisible(yAxisProps)}
       className={classNames(css.scatterPlot, className)}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>
