@@ -107,6 +107,8 @@ export const Heatmap: FC<Partial<HeatmapProps>> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName
 }) => {
   const xAxisProps = useMemo(
@@ -220,6 +222,8 @@ export const Heatmap: FC<Partial<HeatmapProps>> = ({
       xAxisVisible={isAxisVisible(xAxisProps)}
       yAxisVisible={isAxisVisible(yAxisProps)}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

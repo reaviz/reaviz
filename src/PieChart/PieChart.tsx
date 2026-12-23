@@ -44,6 +44,8 @@ export const PieChart: FC<PieChartProps> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   displayAllLabels,
   data = [],
@@ -92,6 +94,8 @@ export const PieChart: FC<PieChartProps> = ({
       yAxisVisible={false}
       center={true}
       className={classNames(className)}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderSeries}
     </ChartContainer>

@@ -31,6 +31,8 @@ export const BubbleChart: FC<Partial<BubbleChartProps>> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   margins = 10,
   series = <BubbleSeries />
@@ -73,6 +75,8 @@ export const BubbleChart: FC<Partial<BubbleChartProps>> = ({
       xAxisVisible={false}
       yAxisVisible={false}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

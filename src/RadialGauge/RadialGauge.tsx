@@ -65,6 +65,8 @@ export const RadialGauge: FC<RadialGaugeProps> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   data,
   minValue = 0,
   maxValue = 100,
@@ -120,6 +122,8 @@ export const RadialGauge: FC<RadialGaugeProps> = ({
       yAxisVisible={false}
       className={className}
       containerClassName={containerClassName}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderSeries}
     </ChartContainer>

@@ -82,6 +82,8 @@ export const RadialAreaChart: FC<Partial<RadialAreaChartProps>> = ({
   width,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   data,
   containerClassName,
   innerRadius = 0.1,
@@ -231,6 +233,8 @@ export const RadialAreaChart: FC<Partial<RadialAreaChartProps>> = ({
       yAxisVisible={false}
       center={true}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

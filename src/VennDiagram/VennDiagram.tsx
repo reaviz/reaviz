@@ -54,6 +54,8 @@ export const VennDiagram: FC<VennDiagramProps> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   data,
   disabled,
@@ -104,6 +106,8 @@ export const VennDiagram: FC<VennDiagramProps> = ({
       yAxisVisible={false}
       center={false}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

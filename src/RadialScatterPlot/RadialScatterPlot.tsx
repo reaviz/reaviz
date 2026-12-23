@@ -48,6 +48,8 @@ export const RadialScatterPlot: FC<Partial<RadialScatterPlotProps>> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   innerRadius,
   series,
@@ -133,6 +135,8 @@ export const RadialScatterPlot: FC<Partial<RadialScatterPlotProps>> = ({
       yAxisVisible={false}
       center={true}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

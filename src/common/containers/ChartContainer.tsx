@@ -57,6 +57,17 @@ export interface ChartProps {
    * Center chart on Y Axis only. Used mainly internally.
    */
   centerY?: boolean;
+
+  /**
+   * Accessible label for the chart's focusable svg element.
+   */
+  'aria-label'?: string;
+
+  /**
+   * Id(s) of the element(s), such as a visible heading, that label the
+   * chart's focusable svg element.
+   */
+  'aria-labelledby'?: string;
 }
 
 export interface ChartContainerProps extends ChartProps {
@@ -80,6 +91,8 @@ export type ChartContainerChildProps = ChartContextProps;
 
 export const ChartContainer: FC<ChartContainerProps> = ({
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   children,
   center,
   centerX,
@@ -190,6 +203,8 @@ export const ChartContainer: FC<ChartContainerProps> = ({
             className={classNames(css.svg, className)}
             style={style}
             tabIndex={0}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy}
           >
             <g transform={`translate(${translateX}, ${translateY})`}>
               {children(childProps)}

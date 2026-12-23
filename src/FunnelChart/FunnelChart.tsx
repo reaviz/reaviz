@@ -28,6 +28,8 @@ export const FunnelChart: FC<Partial<FunnelChartProps>> = ({
   margins = 0,
   height,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   series = <FunnelSeries />,
   ...rest
@@ -61,6 +63,8 @@ export const FunnelChart: FC<Partial<FunnelChartProps>> = ({
       margins={margins}
       containerClassName={containerClassName}
       className={className}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

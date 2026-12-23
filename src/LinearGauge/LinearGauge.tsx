@@ -49,6 +49,8 @@ export const LinearGauge: FC<Partial<LinearGaugeProps>> = ({
   height,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName,
   series = <LinearGaugeSeries />,
   data,
@@ -149,6 +151,8 @@ export const LinearGauge: FC<Partial<LinearGaugeProps>> = ({
       margins={margins}
       className={className}
       containerClassName={containerClassName}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>

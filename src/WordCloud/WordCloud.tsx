@@ -99,6 +99,8 @@ export const WordCloud: FC<Partial<WordCloudProps>> = ({
   onLabelMouseLeave,
   margins,
   className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   containerClassName
 }) => {
   const buildData = useCallback(
@@ -183,6 +185,8 @@ export const WordCloud: FC<Partial<WordCloudProps>> = ({
       className={className}
       containerClassName={containerClassName}
       center={true}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
     >
       {renderChart}
     </ChartContainer>
